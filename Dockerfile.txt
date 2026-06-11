@@ -1,0 +1,6 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY scripts/ ./scripts/
+RUN pip install --no-cache-dir requests
+ENV ELASTICSEARCH_HOST=http://elasticsearch:9200
+CMD ["python", "scripts/anomaly_detection.py"]
